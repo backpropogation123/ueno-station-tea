@@ -182,6 +182,13 @@
       align-items: start;
     }
     address { font-style: normal; color: var(--muted); }
+    .shots {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 0.6rem;
+    }
+    .shots img { width: 100%; height: 280px; object-fit: cover; }
+    .shots img:first-child { height: 100%; min-height: 280px; }
     footer {
       padding: 1.4rem 1.5rem 2.4rem;
       border-top: 1px solid var(--line);
@@ -195,7 +202,7 @@
     }
 
     @media (max-width: 860px) {
-      .split, .essay, .list, .visit { grid-template-columns: 1fr; }
+      .split, .essay, .list, .visit, .shots { grid-template-columns: 1fr; }
       nav { display: none; }
       .intro { border-right: 0; border-bottom: 1px solid var(--line); padding-top: 3rem; }
     }
@@ -286,6 +293,60 @@
             <button class="add" data-add data-id="yame" data-name="Yame bags" data-price="14" data-img="images/yame-bags.webp">Add to bag</button>
           </figcaption>
         </figure>
+        <figure class="tile">
+          <img src="images/sencha-bags.webp" alt="Sankouen stringless sencha tea bags" />
+          <figcaption>
+            <h3>煎茶ティーバッグ</h3>
+            <p>Stringless bags for the pot. 5g × 15.</p>
+            <span class="yen">$10</span>
+            <button class="add" data-add data-id="sencha-bags" data-name="Sencha tea bags 15" data-price="10" data-img="images/sencha-bags.webp">Add to bag</button>
+          </figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/hojicha.webp" alt="Hojicha and sencha tea bags" />
+          <figcaption>
+            <h3>ほうじ茶 · Hojicha</h3>
+            <p>Roasted green, bagged. Sencha bags beside it.</p>
+            <span class="yen">$8</span>
+            <button class="add" data-add data-id="hojicha" data-name="Hojicha tea bags" data-price="8" data-img="images/hojicha.webp">Add to bag</button>
+          </figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/umekobucha.webp" alt="Ume kobucha plum kelp tea" />
+          <figcaption>
+            <h3>梅こぶ茶</h3>
+            <p>Plum and kelp. Sip or cook with it.</p>
+            <span class="yen">$8</span>
+            <button class="add" data-add data-id="umekobucha" data-name="Ume kobucha" data-price="8" data-img="images/umekobucha.webp">Add to bag</button>
+          </figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/black-tea.webp" alt="Darjeeling, Uva, and flavored black teas on the shelf" />
+          <figcaption>
+            <h3>紅茶 · Black tea</h3>
+            <p>Darjeeling, Uva, Kandy, rose and chamomile.</p>
+            <span class="yen">$12</span>
+            <button class="add" data-add data-id="black-tea" data-name="Black tea selection" data-price="12" data-img="images/black-tea.webp">Add to bag</button>
+          </figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/chiran.webp" alt="Loose-leaf tins of Chiran, Yame, and Shizuoka tea" />
+          <figcaption>
+            <h3>知覧 · Chiran</h3>
+            <p>Kagoshima sencha in the bin, weighed to order.</p>
+            <span class="yen">$12 · 100g</span>
+            <button class="add" data-add data-id="chiran" data-name="Chiran sencha 100g" data-price="12" data-img="images/chiran.webp">Add to bag</button>
+          </figcaption>
+        </figure>
+        <figure class="tile">
+          <img src="images/spice.webp" alt="Jars of original blended spice" />
+          <figcaption>
+            <h3>オリジナルスパイス</h3>
+            <p>House blend in the jar, scooped at the counter.</p>
+            <span class="yen">$9</span>
+            <button class="add" data-add data-id="spice" data-name="Original spice" data-price="9" data-img="images/spice.webp">Add to bag</button>
+          </figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -296,7 +357,20 @@
       <h2>A counter, not a cafe.</h2>
       <p class="sub">Sankouen at Ueno is a working tea stall: bulk leaf in the back, English cards on the bins, cards and PayPay on the register. You point, we weigh, you leave with something that still smells like the mountain it grew on.</p>
     </div>
-    <img src="images/chiran.webp" alt="Loose-leaf tins of Chiran, Yame, and Shizuoka tea on the counter" />
+    <img src="images/interior.webp" alt="Inside Sankouen: packed shelves of tea, nori, and dry goods" />
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="kicker">Ameyoko</p>
+      <h2>The stall</h2>
+      <p class="sub">Green awning, SAN KOU EN on the glass, Ueno 6-chome.</p>
+      <div class="shots">
+        <img src="images/storefront.webp" alt="Sankouen storefront on the Ameyoko corner" />
+        <img src="images/entrance.webp" alt="SAN KOU EN entrance with tea and nori in the window" />
+        <img src="images/storefront-quiet.webp" alt="Sankouen at a quiet hour" />
+      </div>
+    </div>
   </section>
 
   <section>

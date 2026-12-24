@@ -1,67 +1,107 @@
 const TEAS = {
   sencha: {
     region: "Shizuoka · Yame · Chiran",
+    volcanic: true,
+    map: { kind: "japan", islands: ["honshu", "kyushu"], spots: ["shizuoka", "yame", "chiran"] },
     story:
-      "Sencha is Japan’s everyday green: picked, steamed, then rolled. Shizuoka on Honshu grows the most of it; Yame in Fukuoka and Chiran in Kagoshima send the southern cups. Steam keeps it a green tea instead of a Chinese pan-fire.",
+      "Sencha is Japan’s everyday green: picked, steamed, then rolled. Shizuoka on Honshu grows the most of it; Yame in Fukuoka and Chiran in Kagoshima send the southern cups from Kyushu’s volcanic ground. Steam keeps it a green tea instead of a Chinese pan-fire.",
   },
   ryokusui: {
     region: "Deep-steam belt · Shizuoka & Kyushu",
+    volcanic: true,
+    map: { kind: "japan", islands: ["honshu", "kyushu"], spots: ["shizuoka", "yame"] },
     story:
-      "Ryokusui is fukamushi sencha — steamed longer so the leaf breaks, the liquor goes jade, and the cup feels thicker. The style took hold on the Makinohara plateau in Shizuoka and in warmer Kyushu gardens.",
+      "Ryokusui is fukamushi sencha — steamed longer so the leaf breaks, the liquor goes jade, and the cup feels thicker. The style took hold on the Makinohara plateau in Shizuoka and in warmer Kyushu gardens on volcanic soil.",
   },
   wakochan: {
     region: "Ureshino · Saga, Kyushu",
+    volcanic: true,
+    map: { kind: "japan", islands: ["kyushu"], spots: ["ureshino"] },
     story:
-      "Wakōcha is Japanese black tea, not an import. Ureshino in Saga is an old tea town; Kyushu was where Japan first tried fully oxidized leaf in the Meiji years. Same Camellia sinensis, withered and rolled until it turns copper.",
+      "Wakōcha is Japanese black tea, not an import. Ureshino in Saga sits on Kyushu’s volcanic ground — an old tea town, and where Japan first tried fully oxidized leaf in the Meiji years. Same Camellia sinensis, withered and rolled until it turns copper.",
   },
   ningyo: {
     region: "Sencha, packed in Tokyo for the train",
+    volcanic: true,
+    map: { kind: "japan", islands: ["honshu", "kyushu"], spots: ["tokyo", "shizuoka"] },
     story:
-      "A kokeshi tin with sencha bags inside — gift wrapping around the same steamed green. Sencha became Japan’s house tea in the 18th century once steaming replaced older boil-and-powder habits.",
+      "A kokeshi tin with sencha bags inside — gift wrapping around the same steamed green, including Kyushu leaf from volcanic ground. Sencha became Japan’s house tea in the 18th century once steaming replaced older boil-and-powder habits.",
   },
   matcha: {
     region: "Matcha country · Uji & Nishio lineage",
+    volcanic: false,
+    map: { kind: "japan", islands: ["honshu"], spots: ["uji", "nishio"] },
     story:
       "Stone-ground matcha comes from shaded tencha, historically Uji in Kyoto and later Nishio in Aichi. This can is instant — same first-harvest green, made to stir, not whisk. It is not usucha from a mill.",
   },
   yame: {
     region: "Yame · Fukuoka, Kyushu",
+    volcanic: true,
+    map: { kind: "japan", islands: ["kyushu"], spots: ["yame"] },
     story:
-      "Yame sits in southern Fukuoka and is one of Japan’s three gyokuro names, with Uji and Asahina. Gyokuro is shade-grown for weeks so the leaf loads theanine; the gold sencha beside it is the unshaded sister from the same hills.",
+      "Yame sits in southern Fukuoka on Kyushu’s volcanic ground and is one of Japan’s three gyokuro names, with Uji and Asahina. Gyokuro is shade-grown for weeks so the leaf loads theanine; the gold sencha beside it is the unshaded sister from the same hills.",
   },
   "sencha-bags": {
     region: "Shizuoka & Kyushu gardens",
+    volcanic: true,
+    map: { kind: "japan", islands: ["honshu", "kyushu"], spots: ["shizuoka", "yame"] },
     story:
-      "Stringless sencha bags — 5g in the pot, no clip. Same steamed first-harvest leaf as the bins, cut for travel. Sencha is still what most of Japan drinks at the table.",
+      "Stringless sencha bags — 5g in the pot, no clip. Same steamed first-harvest leaf as the bins, including Kyushu gardens on volcanic ground, cut for travel. Sencha is still what most of Japan drinks at the table.",
   },
   hojicha: {
     region: "Kyoto roast · gardens nationwide",
+    volcanic: false,
+    map: { kind: "japan", islands: ["honshu"], spots: ["uji"] },
     story:
       "Hojicha is green tea taken to the roaster. The style is tied to Kyoto in the 1920s, when shops began firing stems and leaf for a nutty, low-bitterness cup. Ours is roasted from first-harvest green, not late-season trim.",
   },
   umekobucha: {
     region: "Kansai household tea",
+    volcanic: false,
+    map: { kind: "japan", islands: ["honshu"], spots: ["kansai"] },
     story:
       "Ume kobucha is plum and kelp, not a steep of tea bushes. Kansai kitchens have poured it for generations — salty, sour, hot in winter. First-harvest ume with kombu; sip it or cook with it.",
   },
   "black-tea": {
     region: "Darjeeling · Uva · Kandy",
+    volcanic: false,
+    map: { kind: "asia", islands: [], spots: ["darjeeling", "kandy"] },
     story:
       "The black-tea shelf is first flush: Darjeeling from the Himalayan foothills, Uva and Kandy from the Sri Lankan highlands, plus rose and chamomile. Different mountains than sencha, same rule — first harvest in the cup.",
   },
   chiran: {
     region: "Chiran · Kagoshima, Kyushu",
+    volcanic: true,
+    map: { kind: "japan", islands: ["kyushu"], spots: ["chiran"] },
     story:
-      "Chiran sits on volcanic ground in Kagoshima, the far south of the tea map. Warmth means some of Japan’s earliest picks. Sencha from here runs thick and sweet; we weigh it from the bin.",
+      "Chiran sits on volcanic ground in Kagoshima, the far south of Kyushu. Warmth means some of Japan’s earliest picks. Sencha from here runs thick and sweet; we weigh it from the bin.",
   },
   spice: {
     region: "House blend · the Ueno counter",
+    volcanic: false,
+    map: { kind: "japan", islands: ["honshu"], spots: ["tokyo"] },
     story:
       "Not a tea. A jar mix scooped at the stall — original spice for the kitchen next to the leaf. First-harvest is the tea rule; this is the savory shelf beside it.",
   },
 };
 
 const HARVEST = "Always first harvest · 一番茶";
+
+function paintMap(dialog, tea) {
+  const japan = dialog.querySelector('[data-map="japan"]');
+  const asia = dialog.querySelector('[data-map="asia"]');
+  japan.hidden = tea.map.kind !== "japan";
+  asia.hidden = tea.map.kind !== "asia";
+  dialog.querySelectorAll("[data-island]").forEach((el) => {
+    el.classList.toggle("on", (tea.map.islands || []).includes(el.dataset.island));
+  });
+  dialog.querySelectorAll("[data-spot]").forEach((el) => {
+    el.classList.toggle("on", (tea.map.spots || []).includes(el.dataset.spot));
+  });
+  const note = dialog.querySelector("[data-card-volcanic]");
+  note.hidden = !tea.volcanic;
+  if (tea.volcanic) note.textContent = "Kyushu leaf is grown on volcanic ground.";
+}
 
 function openTea(id) {
   const tea = TEAS[id];
@@ -75,6 +115,7 @@ function openTea(id) {
   dialog.querySelector("[data-card-title]").textContent = btn.dataset.name;
   dialog.querySelector("[data-card-region]").textContent = tea.region;
   dialog.querySelector("[data-card-story]").textContent = tea.story;
+  paintMap(dialog, tea);
   const add = dialog.querySelector("[data-card-add]");
   add.dataset.id = btn.dataset.id;
   add.dataset.name = btn.dataset.name;

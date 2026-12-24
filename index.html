@@ -108,7 +108,7 @@
     .tile img { width: 100%; height: 280px; object-fit: cover; cursor: pointer; }
     .harvest { color: var(--moss); font-weight: 500; letter-spacing: 0.06em; }
     dialog.tea-card {
-      width: min(560px, 92vw);
+      width: min(620px, 92vw);
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink);
@@ -120,6 +120,20 @@
     .tea-card h2 { font-size: 1.4rem; margin: 0.15rem 0 0.35rem; }
     .tea-card .region { margin: 0 0 0.8rem; color: var(--moss); font-size: 0.92rem; }
     .tea-card .story { margin: 0 0 1rem; color: var(--muted); }
+    .tea-card .place { display: grid; grid-template-columns: 1fr 132px; gap: 1rem; align-items: start; margin-bottom: 1rem; }
+    .geo { margin: 0; }
+    .geo svg { width: 100%; height: auto; display: block; }
+    .island { fill: #e3d9c8; stroke: #c9beab; stroke-width: 1.2; }
+    .island.on { fill: var(--leaf); stroke: var(--moss); }
+    .spot { opacity: 0; }
+    .spot.on { opacity: 1; }
+    .spot circle { fill: var(--moss-deep); }
+    .spot text { fill: var(--ink); font-size: 9px; font-family: Outfit, sans-serif; }
+    .volcanic { margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--moss-deep); }
+    @media (max-width: 560px) {
+      .tea-card .place { grid-template-columns: 1fr; }
+      .geo svg { max-width: 180px; }
+    }
     .tea-card .x {
       position: absolute;
       top: 0.5rem;
@@ -458,7 +472,32 @@
       <p class="kicker harvest" data-card-harvest></p>
       <h2 data-card-title></h2>
       <p class="region" data-card-region></p>
-      <p class="story" data-card-story></p>
+      <div class="place">
+        <p class="story" data-card-story></p>
+        <figure class="geo">
+          <svg data-map="japan" viewBox="0 0 200 300" aria-hidden="true">
+            <path class="island" data-island="hokkaido" d="M118 18 L172 38 162 78 118 74 108 42 Z" />
+            <path class="island" data-island="honshu" d="M122 88 L136 98 150 118 160 132 154 152 138 160 124 172 116 202 98 190 82 178 50 172 36 160 48 148 78 138 98 122 112 102 122 88 Z" />
+            <path class="island" data-island="shikoku" d="M68 178 L96 182 94 198 70 202 56 190 Z" />
+            <path class="island" data-island="kyushu" d="M32 176 L62 182 68 214 52 246 30 240 20 208 Z" />
+            <g class="spot" data-spot="tokyo"><circle cx="160" cy="132" r="4" /><text x="138" y="124">Tokyo</text></g>
+            <g class="spot" data-spot="shizuoka"><circle cx="142" cy="156" r="4" /><text x="108" y="148">Shizuoka</text></g>
+            <g class="spot" data-spot="nishio"><circle cx="126" cy="168" r="4" /><text x="92" y="162">Nishio</text></g>
+            <g class="spot" data-spot="uji"><circle cx="100" cy="184" r="4" /><text x="108" y="182">Uji</text></g>
+            <g class="spot" data-spot="kansai"><circle cx="98" cy="188" r="4" /><text x="108" y="196">Kansai</text></g>
+            <g class="spot" data-spot="yame"><circle cx="50" cy="192" r="4" /><text x="58" y="190">Yame</text></g>
+            <g class="spot" data-spot="ureshino"><circle cx="42" cy="188" r="4" /><text x="10" y="180">Ureshino</text></g>
+            <g class="spot" data-spot="chiran"><circle cx="42" cy="232" r="4" /><text x="50" y="236">Chiran</text></g>
+          </svg>
+          <svg data-map="asia" hidden viewBox="0 0 140 180" aria-hidden="true">
+            <path class="island on" d="M48 12 L102 38 96 108 58 128 28 78 Z" />
+            <ellipse class="island on" cx="78" cy="148" rx="16" ry="20" />
+            <g class="spot" data-spot="darjeeling"><circle cx="58" cy="36" r="4" /><text x="66" y="34">Darjeeling</text></g>
+            <g class="spot" data-spot="kandy"><circle cx="78" cy="148" r="4" /><text x="96" y="146">Kandy · Uva</text></g>
+          </svg>
+          <p class="volcanic" data-card-volcanic hidden></p>
+        </figure>
+      </div>
       <button class="add" data-add data-card-add data-id="" data-name="" data-price="" data-img="">Add to bag</button>
     </div>
   </dialog>

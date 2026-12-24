@@ -109,12 +109,13 @@
         <label>Name<input name="name" required autocomplete="name" /></label>
         <label>Email<input name="email" type="email" required autocomplete="email" /></label>
         <label>Ship to<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
-        <div class="pay">Card charging is not live on this page yet. Place the order and we’ll follow up for PayPal or a card link. No card numbers on this form.</div>
+        <div class="pay">This sends the bag to UenoStationTea@gmail.com. Nothing is charged here — we’ll follow up for PayPal. No card numbers on this form.</div>
+        <p id="err" class="empty hide"></p>
         <button class="go" type="submit">Place order</button>
       </form>
     </div>
     <div id="done" class="ok">
-      <h1>Order noted</h1>
+      <h1>Order sent</h1>
       <p id="done-copy"></p>
       <p><a href="index.html">Back to the shop</a></p>
     </div>
@@ -156,19 +157,64 @@
       setQty(row.id, row.qty + Number(b.dataset.d));
       draw();
     });
-    document.getElementById("form").addEventListener("submit", (e) => {
+    const ORDER_MAIL = "UenoStationTea@gmail.com";
+    const errEl = document.getElementById("err");
+    document.getElementById("form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const cart = getCart();
-      if (!cart.length) return;
+      errEl.classList.add("hide");
+      if (!cart.length) {
+        errEl.textContent = "Bag is empty — add a tea first.";
+        errEl.classList.remove("hide");
+        return;
+      }
+      const btn = e.target.querySelector(".go");
+      btn.disabled = true;
+      btn.textContent = "Sending…";
       const data = Object.fromEntries(new FormData(e.target));
       const id = "UST-" + Date.now().toString(36).toUpperCase();
-      const order = { id, ...data, items: cart, total: cartTotal(), at: new Date().toISOString() };
-      localStorage.setItem("sankouen-last-order", JSON.stringify(order));
-      saveCart([]);
-      document.getElementById("sheet").classList.add("hide");
-      document.getElementById("done").classList.add("show");
-      document.getElementById("done-copy").textContent =
-        "Reference " + id + " · " + money(order.total) + ". Payment is not charged here. Keep this reference.";
+      const total = cartTotal();
+      const items = cart.map((r) => r.qty + " × " + r.name + " — " + money(r.price * r.qty)).join("\n");
+      const order = { id, ...data, items: cart, total, at: new Date().toISOString() };
+      try {
+        const res = await fetch("https://formsubmit.co/ajax/" + ORDER_MAIL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: "UenoStationTea order " + id,
+            name: data.name,
+            email: data.email,
+            address: data.address,
+            order: id,
+            total: money(total),
+            items,
+            _template: "table",
+            _captcha: "false",
+          }),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok || body.success === "false" || body.success === false) {
+          throw new Error(body.message || "send failed");
+        }
+        localStorage.setItem("sankouen-last-order", JSON.stringify(order));
+        saveCart([]);
+        document.getElementById("sheet").classList.add("hide");
+        document.getElementById("done").classList.add("show");
+        document.getElementById("done-copy").textContent =
+          "Reference " + id + " · " + money(total) + ". Sent to " + ORDER_MAIL + ". Nothing was charged. Keep this reference.";
+        document.getElementById("done").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        const mail = "mailto:" + ORDER_MAIL
+          + "?subject=" + encodeURIComponent("UenoStationTea order " + id)
+          + "&body=" + encodeURIComponent(
+            "Name: " + data.name + "\nEmail: " + data.email + "\nShip to:\n" + data.address
+            + "\n\n" + items + "\n\nTotal " + money(total) + "\n" + id
+          );
+        errEl.innerHTML = "Could not send from the page. <a href=\"" + mail + "\">Open an email to the shop instead</a>.";
+        errEl.classList.remove("hide");
+        btn.disabled = false;
+        btn.textContent = "Place order";
+      }
     });
     draw();
   </script>

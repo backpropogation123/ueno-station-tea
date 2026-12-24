@@ -77,11 +77,11 @@ const TEAS = {
       "Chiran sits on volcanic ground in Kagoshima, the far south of Kyushu. Warmth means some of Japan’s earliest picks. Sencha from here runs thick and sweet; we weigh it from the bin.",
   },
   spice: {
-    region: "House blend · the Ueno counter",
+    region: "山椒 · Sancho · Kansai",
     volcanic: false,
-    map: { kind: "japan", islands: ["honshu"], spots: ["tokyo"] },
+    map: { kind: "japan", islands: ["honshu"], spots: ["kansai"] },
     story:
-      "Not a tea. A jar mix scooped at the stall — original spice for the kitchen next to the leaf. First-harvest is the tea rule; this is the savory shelf beside it.",
+      "Sancho (山椒) is Japanese mountain pepper — Zanthoxylum, not a tea bush. Kansai, especially Wakayama, is the classic ground. Numbing, citrus, used on eel and in the jar at the counter.",
   },
 };
 
@@ -111,7 +111,7 @@ function openTea(id) {
   dialog.querySelector("[data-card-img]").src = btn.dataset.img;
   dialog.querySelector("[data-card-img]").alt = btn.dataset.name;
   dialog.querySelector("[data-card-harvest]").textContent =
-    id === "spice" ? "House blend · not a tea" : HARVEST;
+    id === "spice" ? "Sancho · not a tea" : HARVEST;
   dialog.querySelector("[data-card-title]").textContent = btn.dataset.name;
   dialog.querySelector("[data-card-region]").textContent = tea.region;
   dialog.querySelector("[data-card-story]").textContent = tea.story;

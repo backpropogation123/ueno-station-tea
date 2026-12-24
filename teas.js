@@ -122,6 +122,7 @@ function openTea(id) {
   add.dataset.price = btn.dataset.price;
   add.dataset.img = btn.dataset.img;
   dialog.showModal();
+  dialog.classList.remove("zoomed");
 }
 
 document.addEventListener("click", (e) => {
@@ -129,6 +130,10 @@ document.addEventListener("click", (e) => {
   if (hit) {
     e.preventDefault();
     openTea(hit.dataset.tea);
+    return;
+  }
+  if (e.target.closest("[data-card-img]")) {
+    document.getElementById("tea-card").classList.toggle("zoomed");
     return;
   }
   if (e.target.closest("[data-close]") || e.target.id === "tea-card") {

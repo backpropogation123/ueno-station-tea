@@ -110,19 +110,33 @@
     .harvest { color: var(--moss); font-weight: 500; letter-spacing: 0.06em; }
     dialog.tea-card {
       width: min(640px, 94vw);
+      max-height: 92vh;
+      overflow: auto;
       border: 1px solid var(--line);
       background: var(--paper);
       color: var(--ink);
       padding: 0;
     }
     dialog.tea-card::backdrop { background: rgb(27 23 19 / 0.55); }
-    .tea-card img { width: 100%; height: 200px; object-fit: cover; }
+    .tea-card > img {
+      width: 100%;
+      height: auto;
+      max-height: 52vh;
+      object-fit: contain;
+      background: var(--paper-2);
+      cursor: zoom-in;
+      display: block;
+    }
+    .tea-card.zoomed > img {
+      max-height: none;
+      cursor: zoom-out;
+    }
     .tea-card .body { padding: 1.2rem 1.3rem 1.4rem; }
     .tea-card h2 { font-size: 1.4rem; margin: 0.15rem 0 0.35rem; }
     .tea-card .region { margin: 0 0 0.8rem; color: var(--moss); font-size: 0.92rem; }
     .tea-card .story { margin: 0 0 1rem; color: var(--muted); }
     .tea-card .place { display: block; margin-bottom: 1rem; }
-    .geo { margin: 0.2rem 0 0.9rem; text-align: center; }
+    .geo { margin: 0.2rem 0 0.9rem; text-align: center; position: relative; z-index: 0; }
     .geo svg { width: auto; height: 250px; max-width: 100%; margin: 0 auto; }
     .geo svg[hidden] { display: none; }
     .island { fill: #e8dfd0; stroke: #c3b8a6; stroke-width: 0.8; stroke-linejoin: round; }

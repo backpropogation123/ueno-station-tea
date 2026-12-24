@@ -77,11 +77,11 @@ const TEAS = {
       "Chiran sits on volcanic ground in Kagoshima, the far south of Kyushu. Warmth means some of Japan’s earliest picks. Sencha from here runs thick and sweet; we weigh it from the bin.",
   },
   spice: {
-    region: "山椒 · Sancho · Kansai",
+    region: "山椒 · Sancho · Wakayama prefecture",
     volcanic: false,
     map: { kind: "japan", prefs: ["wakayama"] },
     story:
-      "Sancho (山椒) is Japanese mountain pepper — Zanthoxylum, not a tea bush. Kansai, especially Wakayama, is the classic ground. Numbing, citrus, used on eel and in the jar at the counter.",
+      "Sancho (山椒) is Japanese mountain pepper — Zanthoxylum, not a tea bush. It comes from Wakayama prefecture. Numbing, citrus, used on eel and in the jar at the counter.",
   },
 };
 

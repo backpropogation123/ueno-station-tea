@@ -115,6 +115,33 @@
     }
     .tile p { margin: 0; color: var(--muted); font-size: 0.88rem; }
     .yen { display: block; margin-top: 0.45rem; color: var(--ink); font-weight: 500; letter-spacing: 0.04em; }
+    .add {
+      margin-top: 0.75rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--paper);
+      font: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.55rem 0.7rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    .add:hover { background: var(--moss-deep); border-color: var(--moss-deep); }
+    .bag {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.4rem;
+    }
+    [data-cart-count] {
+      min-width: 1.1rem;
+      font-size: 0.7rem;
+      background: var(--moss);
+      color: #f4efe6;
+      border-radius: 999px;
+      padding: 0.05rem 0.38rem;
+    }
 
     .essay {
       display: grid;
@@ -184,6 +211,7 @@
       <a href="#teas">Teas</a>
       <a href="#counter">The counter</a>
       <a href="#visit">Visit</a>
+      <a class="bag" href="checkout.html">Bag <span data-cart-count hidden></span></a>
     </nav>
   </header>
 
@@ -209,7 +237,8 @@
           <figcaption>
             <h3>煎茶 · Sencha</h3>
             <p>Shizuoka, Yame, Chiran. Daily cups.</p>
-            <span class="yen">from ¥864 / 100g</span>
+            <span class="yen">$12 · 100g</span>
+            <button class="add" data-add data-id="sencha" data-name="Sencha 100g" data-price="12" data-img="images/shelf-sencha.webp">Add to bag</button>
           </figcaption>
         </figure>
         <figure class="tile">
@@ -217,7 +246,8 @@
           <figcaption>
             <h3>緑粋 · Ryokusui</h3>
             <p>Deep-steamed, full-bodied, bright liquor.</p>
-            <span class="yen">¥756 / 100g · ¥1,512 / 220g</span>
+            <span class="yen">$10 · 100g</span>
+            <button class="add" data-add data-id="ryokusui" data-name="Ryokusui 100g" data-price="10" data-img="images/ryokusui.webp">Add to bag</button>
           </figcaption>
         </figure>
         <figure class="tile">
@@ -225,7 +255,8 @@
           <figcaption>
             <h3>和紅茶 · Wakōcha</h3>
             <p>Ureshino leaf from Saga. Soy-based bags.</p>
-            <span class="yen">¥900 / 15 bags</span>
+            <span class="yen">$10 · 15 bags</span>
+            <button class="add" data-add data-id="wakochan" data-name="Wakocha 15 bags" data-price="10" data-img="images/ureshino.webp">Add to bag</button>
           </figcaption>
         </figure>
         <figure class="tile">
@@ -233,7 +264,8 @@
           <figcaption>
             <h3>人形缶</h3>
             <p>Ten sencha bags in a kokeshi tin.</p>
-            <span class="yen">¥700</span>
+            <span class="yen">$12</span>
+            <button class="add" data-add data-id="ningyo" data-name="Ningyo tin" data-price="12" data-img="images/ningyo.webp">Add to bag</button>
           </figcaption>
         </figure>
         <figure class="tile">
@@ -241,7 +273,8 @@
           <figcaption>
             <h3>楽々抹茶</h3>
             <p>Instant. Not the same as stone-ground matcha.</p>
-            <span class="yen">¥800 / 40g</span>
+            <span class="yen">$10 · 40g</span>
+            <button class="add" data-add data-id="matcha" data-name="Rakuraku matcha 40g" data-price="10" data-img="images/matcha.webp">Add to bag</button>
           </figcaption>
         </figure>
         <figure class="tile">
@@ -249,7 +282,8 @@
           <figcaption>
             <h3>八女 · Yame</h3>
             <p>Gyokuro and gold sencha, bagged for the train.</p>
-            <span class="yen">from ¥1,080</span>
+            <span class="yen">$14</span>
+            <button class="add" data-add data-id="yame" data-name="Yame bags" data-price="14" data-img="images/yame-bags.webp">Add to bag</button>
           </figcaption>
         </figure>
       </div>
@@ -295,10 +329,10 @@
         <address>
           三香園 Sankouen<br />
           Shitaya · Ueno, Tokyo<br />
-          At the station, not a website cart.
+          Tokyo counter, plus mail order from this site.
         </address>
       </div>
-      <p class="lede">This page is a cleaner shop window for the stall — not an online store. Come for the leaf. Take the tin home.</p>
+      <p class="lede">Bag a few tins here, or stand at the Ueno counter and point.</p>
     </div>
   </section>
 
@@ -306,5 +340,6 @@
     <span>三香園 · Sankouen</span>
     <span>Ueno Station tea</span>
   </footer>
+  <script src="cart.js"></script>
 </body>
 </html>

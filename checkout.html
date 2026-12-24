@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Checkout — 三香園 Sankouen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f4efe6;
+      --ink: #1b1713;
+      --muted: #6a6258;
+      --line: #d8d0c2;
+      --moss: #3a5340;
+      --moss-deep: #24352a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Outfit, "Hiragino Sans", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    a { color: var(--moss); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .mark { font-family: "Shippori Mincho", serif; font-weight: 700; letter-spacing: 0.08em; }
+    .mark span { display: block; font-family: Outfit, sans-serif; font-weight: 400; font-size: 0.68rem; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+    h1 { font-family: "Shippori Mincho", serif; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 600; margin: 0 0 0.4rem; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.4rem; margin-top: 2rem; }
+    .line {
+      display: grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 0.9rem;
+      align-items: center;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .line img { width: 64px; height: 64px; object-fit: cover; }
+    .qty { display: flex; gap: 0.4rem; align-items: center; margin-top: 0.25rem; }
+    .qty button {
+      width: 1.6rem; height: 1.6rem; border: 1px solid var(--line); background: #fff; cursor: pointer;
+    }
+    label { display: block; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0.9rem 0 0.3rem; }
+    input, textarea {
+      width: 100%;
+      font: inherit;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 0.65rem 0.7rem;
+      color: var(--ink);
+    }
+    .pay {
+      margin-top: 1.4rem;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .go {
+      margin-top: 1.2rem;
+      width: 100%;
+      border: 0;
+      background: var(--ink);
+      color: var(--paper);
+      font: inherit;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.9rem;
+      cursor: pointer;
+    }
+    .go:disabled { opacity: 0.45; cursor: not-allowed; }
+    .empty { color: var(--muted); margin-top: 2rem; }
+    .ok { display: none; }
+    .ok.show { display: block; }
+    .hide { display: none; }
+    footer { padding: 1.4rem 1.5rem 2.4rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="mark" href="index.html">三香園<span>Sankouen · Ueno</span></a>
+    <a href="index.html">Back to teas</a>
+  </header>
+  <main class="wrap">
+    <p class="kicker">Mail order</p>
+    <h1>Checkout</h1>
+    <p id="empty" class="empty hide">Your bag is empty. <a href="index.html#teas">Pick a tea</a>.</p>
+    <div id="sheet" class="grid">
+      <div>
+        <div id="lines"></div>
+        <p id="total" style="text-align:right;font-weight:500;margin-top:1rem;"></p>
+      </div>
+      <form id="form">
+        <label>Name<input name="name" required autocomplete="name" /></label>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Ship to<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
+        <div class="pay">Card charging is not live on this page yet. Place the order and we’ll follow up for PayPal or a card link. No card numbers on this form.</div>
+        <button class="go" type="submit">Place order</button>
+      </form>
+    </div>
+    <div id="done" class="ok">
+      <h1>Order noted</h1>
+      <p id="done-copy"></p>
+      <p><a href="index.html">Back to the shop</a></p>
+    </div>
+  </main>
+  <footer>三香園 · Sankouen</footer>
+  <script src="cart.js"></script>
+  <script>
+    function draw() {
+      const cart = getCart();
+      const empty = document.getElementById("empty");
+      const sheet = document.getElementById("sheet");
+      if (!cart.length) {
+        empty.classList.remove("hide");
+        sheet.classList.add("hide");
+        return;
+      }
+      empty.classList.add("hide");
+      sheet.classList.remove("hide");
+      document.getElementById("lines").innerHTML = cart.map((row) => `
+        <div class="line">
+          <img src="${row.img}" alt="" />
+          <div>
+            <strong>${row.name}</strong>
+            <div class="qty">
+              <button type="button" data-qty="${row.id}" data-d="-1">−</button>
+              <span>${row.qty}</span>
+              <button type="button" data-qty="${row.id}" data-d="1">+</button>
+            </div>
+          </div>
+          <div>${money(row.price * row.qty)}</div>
+        </div>`).join("");
+      document.getElementById("total").textContent = "Total " + money(cartTotal());
+    }
+    document.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-qty]");
+      if (!b) return;
+      const row = getCart().find((r) => r.id === b.dataset.qty);
+      if (!row) return;
+      setQty(row.id, row.qty + Number(b.dataset.d));
+      draw();
+    });
+    document.getElementById("form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const cart = getCart();
+      if (!cart.length) return;
+      const data = Object.fromEntries(new FormData(e.target));
+      const id = "UST-" + Date.now().toString(36).toUpperCase();
+      const order = { id, ...data, items: cart, total: cartTotal(), at: new Date().toISOString() };
+      localStorage.setItem("sankouen-last-order", JSON.stringify(order));
+      saveCart([]);
+      document.getElementById("sheet").classList.add("hide");
+      document.getElementById("done").classList.add("show");
+      document.getElementById("done-copy").textContent =
+        "Reference " + id + " · " + money(order.total) + ". Payment is not charged here. Keep this reference.";
+    });
+    draw();
+  </script>
+</body>
+</html>

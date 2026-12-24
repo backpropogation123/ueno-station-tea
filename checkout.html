@@ -84,6 +84,12 @@
     }
     .go:disabled { opacity: 0.45; cursor: not-allowed; }
     a.go { display: block; text-align: center; text-decoration: none; }
+    button.go.alt, a.go.alt {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      margin-top: 0.55rem;
+    }
     .empty { color: var(--muted); margin-top: 2rem; }
     .ok { display: none; }
     .ok.show { display: block; }
@@ -110,9 +116,10 @@
         <label>Name<input name="name" required autocomplete="name" /></label>
         <label>Email<input name="email" type="email" required autocomplete="email" /></label>
         <label>Ship to<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
-        <div class="pay">GitHub Pages cannot send mail by itself. This opens an email to UenoStationTea@gmail.com with the bag already filled in — hit Send in your mail app. Nothing is charged here.</div>
+        <div class="pay">PayPal charges the bag to UenoStationTea@gmail.com. You’ll finish on paypal.com. Email the order only if you can’t use PayPal.</div>
         <p id="err" class="empty hide"></p>
-        <a class="go" id="mail-order" href="#">Email this order</a>
+        <button class="go" id="paypal-order" type="button">Pay with PayPal</button>
+        <a class="go alt" id="mail-order" href="#">Email this order instead</a>
       </form>
     </div>
     <div id="done" class="ok">
@@ -175,32 +182,90 @@
       return { id, total, body, data, cart };
     }
 
-    mailBtn.addEventListener("click", (e) => {
-      e.preventDefault();
+    function remember(order) {
+      localStorage.setItem("sankouen-last-order", JSON.stringify({
+        id: order.id, ...order.data, items: order.cart, total: order.total, at: new Date().toISOString(),
+      }));
+    }
+
+    function readyOrder() {
       errEl.classList.add("hide");
-      if (!form.reportValidity()) return;
-      const cart = getCart();
-      if (!cart.length) {
+      if (!form.reportValidity()) return null;
+      if (!getCart().length) {
         errEl.textContent = "Bag is empty — add a tea first.";
         errEl.classList.remove("hide");
-        return;
+        return null;
       }
-      const order = orderText();
+      return orderText();
+    }
+
+    document.getElementById("paypal-order").addEventListener("click", () => {
+      const order = readyOrder();
+      if (!order) return;
+      remember(order);
+      const f = document.createElement("form");
+      f.method = "POST";
+      f.action = "https://www.paypal.com/cgi-bin/webscr";
+      f.acceptCharset = "UTF-8";
+      const add = (n, v) => {
+        const i = document.createElement("input");
+        i.type = "hidden";
+        i.name = n;
+        i.value = v;
+        f.appendChild(i);
+      };
+      add("cmd", "_cart");
+      add("upload", "1");
+      add("business", ORDER_MAIL);
+      add("currency_code", "USD");
+      add("charset", "utf-8");
+      add("no_shipping", "2");
+      add("invoice", order.id);
+      add("custom", order.data.name + " | " + order.data.email + "\n" + order.data.address);
+      add("email", order.data.email);
+      add("return", location.origin + location.pathname + "?paid=1");
+      add("cancel_return", location.origin + location.pathname);
+      order.cart.forEach((row, idx) => {
+        const n = idx + 1;
+        add("item_name_" + n, row.name);
+        add("amount_" + n, Number(row.price).toFixed(2));
+        add("quantity_" + n, String(row.qty));
+      });
+      document.body.appendChild(f);
+      f.submit();
+    });
+
+    mailBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const order = readyOrder();
+      if (!order) return;
+      remember(order);
       const href =
         "mailto:" + ORDER_MAIL
         + "?subject=" + encodeURIComponent("UenoStationTea order " + order.id)
         + "&body=" + encodeURIComponent(order.body);
-      localStorage.setItem("sankouen-last-order", JSON.stringify({
-        id: order.id, ...order.data, items: order.cart, total: order.total, at: new Date().toISOString(),
-      }));
       document.getElementById("sheet").classList.add("hide");
       document.getElementById("done").classList.add("show");
+      document.querySelector("#done h1").textContent = "Send that email";
       document.getElementById("done-copy").textContent =
         "Reference " + order.id + " · " + money(order.total)
         + ". Your mail app should open to " + ORDER_MAIL + ". Hit Send. Nothing was charged.";
       window.location.href = href;
     });
-    draw();
+
+    if (new URLSearchParams(location.search).get("paid") === "1") {
+      saveCart([]);
+      document.getElementById("empty").classList.add("hide");
+      document.getElementById("sheet").classList.add("hide");
+      document.getElementById("done").classList.add("show");
+      document.querySelector("#done h1").textContent = "Paid on PayPal";
+      const last = JSON.parse(localStorage.getItem("sankouen-last-order") || "null");
+      document.getElementById("done-copy").textContent = last
+        ? "Reference " + last.id + " · " + money(last.total) + ". Money goes to " + ORDER_MAIL + "."
+        : "Money goes to " + ORDER_MAIL + ".";
+    } else {
+      draw();
+    }
   </script>
 </body>
 </html>

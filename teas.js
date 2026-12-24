@@ -48,12 +48,19 @@ const TEAS = {
     story:
       "Stringless sencha bags — 5g in the pot, no clip. Same steamed first-harvest leaf as the bins, including Kyushu gardens on volcanic ground, cut for travel. Sencha is still what most of Japan drinks at the table.",
   },
+  "sencha-pouch": {
+    region: "Shizuoka & Kyushu gardens",
+    volcanic: true,
+    map: { kind: "japan", prefs: ["shizuoka", "fukuoka"] },
+    story:
+      "Convenience sencha bags — 2g × 15, for a cup not a pot. Same steamed first-harvest leaf as the bins, including Kyushu gardens on volcanic ground.",
+  },
   hojicha: {
     region: "Kyoto roast · gardens nationwide",
     volcanic: false,
     map: { kind: "japan", prefs: ["kyoto"] },
     story:
-      "Hojicha is green tea taken to the roaster. The style is tied to Kyoto in the 1920s, when shops began firing stems and leaf for a nutty, low-bitterness cup. Ours is roasted from first-harvest green, not late-season trim.",
+      "Hojicha is green tea taken to the roaster. The style is tied to Kyoto in the 1920s, when shops began firing stems and leaf for a nutty, low-bitterness cup. These bags are 2g × 16, roasted from first-harvest green, not late-season trim.",
   },
   umekobucha: {
     region: "Kansai household tea",

@@ -120,19 +120,19 @@
     .tea-card h2 { font-size: 1.4rem; margin: 0.15rem 0 0.35rem; }
     .tea-card .region { margin: 0 0 0.8rem; color: var(--moss); font-size: 0.92rem; }
     .tea-card .story { margin: 0 0 1rem; color: var(--muted); }
-    .tea-card .place { display: grid; grid-template-columns: 1fr 132px; gap: 1rem; align-items: start; margin-bottom: 1rem; }
+    .tea-card .place { display: grid; grid-template-columns: 1fr 230px; gap: 1rem; align-items: start; margin-bottom: 1rem; }
     .geo { margin: 0; }
     .geo svg { width: 100%; height: auto; display: block; }
-    .island { fill: #e3d9c8; stroke: #c9beab; stroke-width: 1.2; }
+    .island { fill: #e6dccb; stroke: #b7ad9a; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
     .island.on { fill: var(--leaf); stroke: var(--moss); }
     .spot { opacity: 0; }
     .spot.on { opacity: 1; }
-    .spot circle { fill: var(--moss-deep); }
-    .spot text { fill: var(--ink); font-size: 9px; font-family: Outfit, sans-serif; }
+    .spot circle { fill: var(--moss-deep); stroke: var(--paper); stroke-width: 1.6; }
+    .spot text { fill: var(--ink); font-size: 8.5px; font-family: Outfit, sans-serif; paint-order: stroke; stroke: var(--paper); stroke-width: 3px; }
     .volcanic { margin: 0.45rem 0 0; font-size: 0.8rem; color: var(--moss-deep); }
     @media (max-width: 560px) {
       .tea-card .place { grid-template-columns: 1fr; }
-      .geo svg { max-width: 180px; }
+      .geo svg { max-width: 220px; }
     }
     .tea-card .x {
       position: absolute;
@@ -475,25 +475,30 @@
       <div class="place">
         <p class="story" data-card-story></p>
         <figure class="geo">
-          <svg data-map="japan" viewBox="0 0 200 300" aria-hidden="true">
-            <path class="island" data-island="hokkaido" d="M118 18 L172 38 162 78 118 74 108 42 Z" />
-            <path class="island" data-island="honshu" d="M122 88 L136 98 150 118 160 132 154 152 138 160 124 172 116 202 98 190 82 178 50 172 36 160 48 148 78 138 98 122 112 102 122 88 Z" />
-            <path class="island" data-island="shikoku" d="M68 178 L96 182 94 198 70 202 56 190 Z" />
-            <path class="island" data-island="kyushu" d="M32 176 L62 182 68 214 52 246 30 240 20 208 Z" />
-            <g class="spot" data-spot="tokyo"><circle cx="160" cy="132" r="4" /><text x="138" y="124">Tokyo</text></g>
-            <g class="spot" data-spot="shizuoka"><circle cx="142" cy="156" r="4" /><text x="108" y="148">Shizuoka</text></g>
-            <g class="spot" data-spot="nishio"><circle cx="126" cy="168" r="4" /><text x="92" y="162">Nishio</text></g>
-            <g class="spot" data-spot="uji"><circle cx="100" cy="184" r="4" /><text x="108" y="182">Uji</text></g>
-            <g class="spot" data-spot="kansai"><circle cx="98" cy="188" r="4" /><text x="108" y="196">Kansai</text></g>
-            <g class="spot" data-spot="yame"><circle cx="50" cy="192" r="4" /><text x="58" y="190">Yame</text></g>
-            <g class="spot" data-spot="ureshino"><circle cx="42" cy="188" r="4" /><text x="10" y="180">Ureshino</text></g>
-            <g class="spot" data-spot="chiran"><circle cx="42" cy="232" r="4" /><text x="50" y="236">Chiran</text></g>
+          <svg data-map="japan" viewBox="0 0 330 265" aria-hidden="true">
+            <path class="island" data-island="hokkaido" d="M237.6 5.2 L252 8.4 298.8 24.4 311.4 38.8 306 45.2 266.4 62.3 239.4 66 208.8 70.8 203.4 53.2 207 40.4 230.4 16.4 237.6 5.2 Z" />
+            <path class="island" data-island="honshu" d="M223.2 81.2 L235.8 95.6 234 121.2 226.8 132.4 225 153.2 223.2 174 208.8 185.2 203.4 186.8 191.7 191.6 174.6 191.6 154.8 191.6 151.2 197.2 135 206 130.7 210.3 119.7 206 117.9 198.8 117 194 99 194.8 72 196.4 43.9 202.3 43.2 198 55.8 193.2 81.9 177.2 102.6 176.4 124.2 176.4 135 174 145.8 159.6 162 153.2 180 146.8 189.9 138 203.4 110 216 95.6 219.6 86.8 Z" />
+            <path class="island" data-island="shikoku" d="M110.7 197.2 L109.8 207.6 102.2 213.2 81 220.4 77.8 221.7 70.2 214 71.1 203.6 90 197.2 99.9 195.6 Z" />
+            <path class="island" data-island="kyushu" d="M34.2 203.1 L54 206 61.2 214 57.6 226.8 52.2 234.8 45 246 38.9 249.2 32.4 245.2 21.6 242.8 23.4 222 21.6 214 26.1 209.2 34.2 203.1 Z" />
+            <g class="spot" data-spot="tokyo"><circle cx="201.6" cy="174" r="4" /><text x="168" y="166">Tokyo</text></g>
+            <g class="spot" data-spot="shizuoka"><circle cx="178.2" cy="186.8" r="4" /><text x="132" y="180">Shizuoka</text></g>
+            <g class="spot" data-spot="nishio"><circle cx="153.9" cy="187.6" r="4" /><text x="122" y="198">Nishio</text></g>
+            <g class="spot" data-spot="uji"><circle cx="131.4" cy="186.8" r="4" /><text x="138" y="182">Uji</text></g>
+            <g class="spot" data-spot="kansai"><circle cx="126" cy="193.2" r="4" /><text x="132" y="206">Kansai</text></g>
+            <g class="spot" data-spot="yame"><circle cx="39.6" cy="214" r="4" /><text x="48" y="210">Yame</text></g>
+            <g class="spot" data-spot="ureshino"><circle cx="26.1" cy="215.6" r="4" /><text x="8" y="206">Ureshino</text></g>
+            <g class="spot" data-spot="chiran"><circle cx="35.1" cy="243.1" r="4" /><text x="44" y="250">Chiran</text></g>
           </svg>
-          <svg data-map="asia" hidden viewBox="0 0 140 180" aria-hidden="true">
-            <path class="island on" d="M48 12 L102 38 96 108 58 128 28 78 Z" />
-            <ellipse class="island on" cx="78" cy="148" rx="16" ry="20" />
-            <g class="spot" data-spot="darjeeling"><circle cx="58" cy="36" r="4" /><text x="66" y="34">Darjeeling</text></g>
-            <g class="spot" data-spot="kandy"><circle cx="78" cy="148" r="4" /><text x="96" y="146">Kandy · Uva</text></g>
+          <svg data-map="asia" hidden viewBox="0 0 140 190" aria-hidden="true">
+            <path class="island on" d="M58 16
+              C86 10 108 28 112 56
+              C114 82 104 112 90 132
+              C76 148 58 150 46 138
+              C30 118 26 82 34 54
+              C40 32 46 20 58 16 Z" />
+            <path class="island on" d="M78 152 C90 154 92 170 82 178 C70 180 64 166 70 156 Z" />
+            <g class="spot" data-spot="darjeeling"><circle cx="62" cy="40" r="4.5" /><text x="72" y="38">Darjeeling</text></g>
+            <g class="spot" data-spot="kandy"><circle cx="78" cy="166" r="4.5" /><text x="90" y="164">Kandy · Uva</text></g>
           </svg>
           <p class="volcanic" data-card-volcanic hidden></p>
         </figure>

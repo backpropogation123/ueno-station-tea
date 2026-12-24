@@ -43,8 +43,8 @@ function money(n) {
 function renderCartCount() {
   document.querySelectorAll("[data-cart-count]").forEach((el) => {
     const n = cartCount();
-    el.textContent = n ? String(n) : "";
-    el.hidden = n === 0;
+    el.textContent = String(n);
+    el.hidden = false;
   });
 }
 

@@ -105,7 +105,33 @@
       background: #fff;
       border: 1px solid var(--line);
     }
-    .tile img { width: 100%; height: 280px; object-fit: cover; }
+    .tile img { width: 100%; height: 280px; object-fit: cover; cursor: pointer; }
+    .harvest { color: var(--moss); font-weight: 500; letter-spacing: 0.06em; }
+    dialog.tea-card {
+      width: min(560px, 92vw);
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 0;
+    }
+    dialog.tea-card::backdrop { background: rgb(27 23 19 / 0.55); }
+    .tea-card img { width: 100%; height: 280px; object-fit: cover; }
+    .tea-card .body { padding: 1.2rem 1.3rem 1.4rem; }
+    .tea-card h2 { font-size: 1.4rem; margin: 0.15rem 0 0.35rem; }
+    .tea-card .region { margin: 0 0 0.8rem; color: var(--moss); font-size: 0.92rem; }
+    .tea-card .story { margin: 0 0 1rem; color: var(--muted); }
+    .tea-card .x {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      border: 0;
+      background: var(--paper);
+      width: 2rem;
+      height: 2rem;
+      cursor: pointer;
+      font: inherit;
+    }
+    dialog.tea-card { position: relative; }
     .tile figcaption { padding: 0.9rem 1rem 1.1rem; }
     .tile h3 {
       font-family: "Shippori Mincho", serif;
@@ -233,7 +259,7 @@
     <div class="intro">
       <p class="kicker">Shitaya · Ueno Station</p>
       <h1>Downtown tea,<br />from Edo on.</h1>
-      <p class="lede">A station-side counter for Shizuoka, Yame, Chiran, and Ureshino — leaf, bags, and tins you can carry onto the train.</p>
+      <p class="lede">A station-side counter for Shizuoka, Yame, Chiran, and Ureshino — always first harvest. Leaf, bags, and tins you can carry onto the train.</p>
     </div>
     <figure class="hero-photo">
       <img src="images/fuji-noren.webp" alt="Banner for Shitaya Ueno Shizuoka Tea with Mount Fuji and tea fields" />
@@ -244,10 +270,10 @@
     <div class="wrap">
       <p class="kicker">On the shelf</p>
       <h2>What we put in a bag</h2>
-      <p class="sub">Prices from the current counter. Leaf first; bags and gifts beside them.</p>
+      <p class="sub"><span class="harvest">Always first harvest · 一番茶.</span> Tap a photo for the leaf and the prefecture.</p>
       <div class="rail">
         <figure class="tile">
-          <img src="images/shelf-sencha.webp" alt="Green tea bags and leaf on the shop shelf" />
+          <img src="images/shelf-sencha.webp" alt="Green tea bags and leaf on the shop shelf" data-tea="sencha" tabindex="0" role="button" />
           <figcaption>
             <h3>煎茶 · Sencha</h3>
             <p>Shizuoka, Yame, Chiran. Daily cups.</p>
@@ -256,7 +282,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/ryokusui.webp" alt="Deep-steamed Ryokusui green tea pouches" />
+          <img src="images/ryokusui.webp" alt="Deep-steamed Ryokusui green tea pouches" data-tea="ryokusui" tabindex="0" role="button" />
           <figcaption>
             <h3>緑粋 · Ryokusui</h3>
             <p>Deep-steamed, full-bodied, bright liquor.</p>
@@ -265,7 +291,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/ureshino.webp" alt="Sankouen Japanese black tea bags from Ureshino" />
+          <img src="images/ureshino.webp" alt="Sankouen Japanese black tea bags from Ureshino" data-tea="wakochan" tabindex="0" role="button" />
           <figcaption>
             <h3>和紅茶 · Wakōcha</h3>
             <p>Ureshino leaf from Saga. Soy-based bags.</p>
@@ -274,7 +300,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/ningyo.webp" alt="Kimono-girl tea tins with sencha bags inside" />
+          <img src="images/ningyo.webp" alt="Kimono-girl tea tins with sencha bags inside" data-tea="ningyo" tabindex="0" role="button" />
           <figcaption>
             <h3>人形缶</h3>
             <p>Ten sencha bags in a kokeshi tin.</p>
@@ -283,7 +309,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/matcha.webp" alt="Cans of instant Rakuraku matcha" />
+          <img src="images/matcha.webp" alt="Cans of instant Rakuraku matcha" data-tea="matcha" tabindex="0" role="button" />
           <figcaption>
             <h3>楽々抹茶</h3>
             <p>Instant. Not the same as stone-ground matcha.</p>
@@ -292,7 +318,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/yame-bags.webp" alt="Yame gyokuro and sencha tea bags on a rack" />
+          <img src="images/yame-bags.webp" alt="Yame gyokuro and sencha tea bags on a rack" data-tea="yame" tabindex="0" role="button" />
           <figcaption>
             <h3>八女 · Yame</h3>
             <p>Gyokuro and gold sencha, bagged for the train.</p>
@@ -301,7 +327,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/sencha-bags.webp" alt="Sankouen stringless sencha tea bags" />
+          <img src="images/sencha-bags.webp" alt="Sankouen stringless sencha tea bags" data-tea="sencha-bags" tabindex="0" role="button" />
           <figcaption>
             <h3>煎茶ティーバッグ</h3>
             <p>Stringless bags for the pot. 5g × 15.</p>
@@ -310,7 +336,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/hojicha.webp" alt="Hojicha and sencha tea bags" />
+          <img src="images/hojicha.webp" alt="Hojicha and sencha tea bags" data-tea="hojicha" tabindex="0" role="button" />
           <figcaption>
             <h3>ほうじ茶 · Hojicha</h3>
             <p>Roasted green, bagged. Sencha bags beside it.</p>
@@ -319,7 +345,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/umekobucha.webp" alt="Ume kobucha plum kelp tea" />
+          <img src="images/umekobucha.webp" alt="Ume kobucha plum kelp tea" data-tea="umekobucha" tabindex="0" role="button" />
           <figcaption>
             <h3>梅こぶ茶</h3>
             <p>Plum and kelp. Sip or cook with it.</p>
@@ -328,7 +354,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/black-tea.webp" alt="Darjeeling, Uva, and flavored black teas on the shelf" />
+          <img src="images/black-tea.webp" alt="Darjeeling, Uva, and flavored black teas on the shelf" data-tea="black-tea" tabindex="0" role="button" />
           <figcaption>
             <h3>紅茶 · Black tea</h3>
             <p>Darjeeling, Uva, Kandy, rose and chamomile.</p>
@@ -337,7 +363,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/chiran.webp" alt="Loose-leaf tins of Chiran, Yame, and Shizuoka tea" />
+          <img src="images/chiran.webp" alt="Loose-leaf tins of Chiran, Yame, and Shizuoka tea" data-tea="chiran" tabindex="0" role="button" />
           <figcaption>
             <h3>知覧 · Chiran</h3>
             <p>Kagoshima sencha in the bin, weighed to order.</p>
@@ -346,7 +372,7 @@
           </figcaption>
         </figure>
         <figure class="tile">
-          <img src="images/spice.webp" alt="Jars of original blended spice" />
+          <img src="images/spice.webp" alt="Jars of original blended spice" data-tea="spice" tabindex="0" role="button" />
           <figcaption>
             <h3>オリジナルスパイス</h3>
             <p>House blend in the jar, scooped at the counter.</p>
@@ -425,6 +451,18 @@
     <span>三香園 · Sankouen</span>
     <span>Ueno Station tea</span>
   </footer>
+  <dialog class="tea-card" id="tea-card">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <img data-card-img alt="" />
+    <div class="body">
+      <p class="kicker harvest" data-card-harvest></p>
+      <h2 data-card-title></h2>
+      <p class="region" data-card-region></p>
+      <p class="story" data-card-story></p>
+      <button class="add" data-add data-card-add data-id="" data-name="" data-price="" data-img="">Add to bag</button>
+    </div>
+  </dialog>
   <script src="cart.js"></script>
+  <script src="teas.js"></script>
 </body>
 </html>

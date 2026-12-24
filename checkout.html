@@ -83,6 +83,7 @@
       cursor: pointer;
     }
     .go:disabled { opacity: 0.45; cursor: not-allowed; }
+    a.go { display: block; text-align: center; text-decoration: none; }
     .empty { color: var(--muted); margin-top: 2rem; }
     .ok { display: none; }
     .ok.show { display: block; }
@@ -109,13 +110,13 @@
         <label>Name<input name="name" required autocomplete="name" /></label>
         <label>Email<input name="email" type="email" required autocomplete="email" /></label>
         <label>Ship to<textarea name="address" rows="3" required autocomplete="street-address"></textarea></label>
-        <div class="pay">This sends the bag to UenoStationTea@gmail.com. Nothing is charged here — we’ll follow up for PayPal. No card numbers on this form.</div>
+        <div class="pay">GitHub Pages cannot send mail by itself. This opens an email to UenoStationTea@gmail.com with the bag already filled in — hit Send in your mail app. Nothing is charged here.</div>
         <p id="err" class="empty hide"></p>
-        <button class="go" type="submit">Place order</button>
+        <a class="go" id="mail-order" href="#">Email this order</a>
       </form>
     </div>
     <div id="done" class="ok">
-      <h1>Order sent</h1>
+      <h1>Send that email</h1>
       <p id="done-copy"></p>
       <p><a href="index.html">Back to the shop</a></p>
     </div>
@@ -159,62 +160,45 @@
     });
     const ORDER_MAIL = "UenoStationTea@gmail.com";
     const errEl = document.getElementById("err");
-    document.getElementById("form").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    const mailBtn = document.getElementById("mail-order");
+    const form = document.getElementById("form");
+
+    function orderText() {
+      const data = Object.fromEntries(new FormData(form));
       const cart = getCart();
+      const id = "UST-" + Date.now().toString(36).toUpperCase();
+      const total = cartTotal();
+      const items = cart.map((r) => r.qty + " × " + r.name + " — " + money(r.price * r.qty)).join("\n");
+      const body =
+        "Name: " + data.name + "\nEmail: " + data.email + "\nShip to:\n" + data.address
+        + "\n\n" + items + "\n\nTotal " + money(total) + "\n" + id;
+      return { id, total, body, data, cart };
+    }
+
+    mailBtn.addEventListener("click", (e) => {
+      e.preventDefault();
       errEl.classList.add("hide");
+      if (!form.reportValidity()) return;
+      const cart = getCart();
       if (!cart.length) {
         errEl.textContent = "Bag is empty — add a tea first.";
         errEl.classList.remove("hide");
         return;
       }
-      const btn = e.target.querySelector(".go");
-      btn.disabled = true;
-      btn.textContent = "Sending…";
-      const data = Object.fromEntries(new FormData(e.target));
-      const id = "UST-" + Date.now().toString(36).toUpperCase();
-      const total = cartTotal();
-      const items = cart.map((r) => r.qty + " × " + r.name + " — " + money(r.price * r.qty)).join("\n");
-      const order = { id, ...data, items: cart, total, at: new Date().toISOString() };
-      try {
-        const res = await fetch("https://formsubmit.co/ajax/" + ORDER_MAIL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: "UenoStationTea order " + id,
-            name: data.name,
-            email: data.email,
-            address: data.address,
-            order: id,
-            total: money(total),
-            items,
-            _template: "table",
-            _captcha: "false",
-          }),
-        });
-        const body = await res.json().catch(() => ({}));
-        if (!res.ok || body.success === "false" || body.success === false) {
-          throw new Error(body.message || "send failed");
-        }
-        localStorage.setItem("sankouen-last-order", JSON.stringify(order));
-        saveCart([]);
-        document.getElementById("sheet").classList.add("hide");
-        document.getElementById("done").classList.add("show");
-        document.getElementById("done-copy").textContent =
-          "Reference " + id + " · " + money(total) + ". Sent to " + ORDER_MAIL + ". Nothing was charged. Keep this reference.";
-        document.getElementById("done").scrollIntoView({ behavior: "smooth", block: "start" });
-      } catch (err) {
-        const mail = "mailto:" + ORDER_MAIL
-          + "?subject=" + encodeURIComponent("UenoStationTea order " + id)
-          + "&body=" + encodeURIComponent(
-            "Name: " + data.name + "\nEmail: " + data.email + "\nShip to:\n" + data.address
-            + "\n\n" + items + "\n\nTotal " + money(total) + "\n" + id
-          );
-        errEl.innerHTML = "Could not send from the page. <a href=\"" + mail + "\">Open an email to the shop instead</a>.";
-        errEl.classList.remove("hide");
-        btn.disabled = false;
-        btn.textContent = "Place order";
-      }
+      const order = orderText();
+      const href =
+        "mailto:" + ORDER_MAIL
+        + "?subject=" + encodeURIComponent("UenoStationTea order " + order.id)
+        + "&body=" + encodeURIComponent(order.body);
+      localStorage.setItem("sankouen-last-order", JSON.stringify({
+        id: order.id, ...order.data, items: order.cart, total: order.total, at: new Date().toISOString(),
+      }));
+      document.getElementById("sheet").classList.add("hide");
+      document.getElementById("done").classList.add("show");
+      document.getElementById("done-copy").textContent =
+        "Reference " + order.id + " · " + money(order.total)
+        + ". Your mail app should open to " + ORDER_MAIL + ". Hit Send. Nothing was charged.";
+      window.location.href = href;
     });
     draw();
   </script>

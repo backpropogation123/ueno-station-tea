@@ -77,11 +77,11 @@ const TEAS = {
       "Chiran sits on volcanic ground in Kagoshima, the far south of Kyushu. Warmth means some of Japan’s earliest picks. Sencha from here runs thick and sweet; we weigh it from the bin.",
   },
   spice: {
-    region: "山椒 · Sancho · Wakayama prefecture",
+    region: "山椒 · Sancho Pepper · Wakayama prefecture",
     volcanic: false,
     map: { kind: "japan", prefs: ["wakayama"] },
     story:
-      "Sancho (山椒) is Japanese mountain pepper — Zanthoxylum, not a tea bush. It comes from Wakayama prefecture. Numbing, citrus, used on eel and in the jar at the counter.",
+      "Sancho Pepper (山椒) is Japanese mountain pepper — Zanthoxylum, not a tea bush. It comes from Wakayama prefecture. Numbing, citrus, used on eel and in the jar at the counter.",
   },
 };
 
@@ -111,7 +111,7 @@ function openTea(id) {
   dialog.querySelector("[data-card-img]").src = btn.dataset.img;
   dialog.querySelector("[data-card-img]").alt = btn.dataset.name;
   dialog.querySelector("[data-card-harvest]").textContent =
-    id === "spice" ? "Sancho · not a tea" : HARVEST;
+    id === "spice" ? "Sancho Pepper · not a tea" : HARVEST;
   dialog.querySelector("[data-card-title]").textContent = btn.dataset.name;
   dialog.querySelector("[data-card-region]").textContent = tea.region;
   dialog.querySelector("[data-card-story]").textContent = tea.story;

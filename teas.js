@@ -49,7 +49,7 @@ const TEAS = {
       "Stringless sencha bags — 5g in the pot, no clip. Same steamed first-harvest leaf as the bins, including Kyushu gardens on volcanic ground, cut for travel. Sencha is still what most of Japan drinks at the table.",
   },
   "sencha-pouch": {
-    region: "Shizuoka & Kyushu gardens",
+    region: "煎茶 · Sencha · Shizuoka & Kyushu gardens",
     volcanic: true,
     map: { kind: "japan", prefs: ["shizuoka", "fukuoka"] },
     story:

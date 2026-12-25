@@ -53,7 +53,7 @@
 
     .split {
       display: grid;
-      grid-template-columns: minmax(280px, 0.9fr) 1.1fr;
+      grid-template-columns: minmax(280px, 1.35fr) minmax(220px, 0.55fr);
       min-height: calc(100vh - 72px);
     }
     .intro {
@@ -109,10 +109,12 @@
       stroke: #1b1713;
     }
     .hero-photo {
-      margin: 0;
+      margin: 0 0 0 auto;
       display: flex;
       flex-direction: column;
       background: var(--paper);
+      width: 100%;
+      max-width: 420px;
     }
     .hero-crop {
       overflow: hidden;

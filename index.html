@@ -81,8 +81,8 @@
     .lede { max-width: 34ch; color: var(--muted); margin: 0; font-size: 1.05rem; }
     .origins {
       display: flex;
-      align-items: center;
-      gap: 0.7rem;
+      align-items: flex-start;
+      gap: 0.8rem;
     }
     .jp-flag {
       width: 32px;
@@ -90,14 +90,24 @@
       border: 1px solid var(--line);
       display: block;
       flex-shrink: 0;
+      margin-top: 0.55rem;
     }
     .origins svg[data-map="japan"] {
-      height: 120px;
-      width: auto;
-      max-width: 160px;
+      height: 168px;
+      width: 198px;
+      max-width: 100%;
       display: block;
+      flex-shrink: 0;
     }
-    .origins .island { stroke-width: 1; }
+    .origins .island {
+      fill: #efe6d4;
+      stroke: #1b1713;
+      stroke-width: 1.5;
+    }
+    .origins .island.on {
+      fill: #3a5340;
+      stroke: #1b1713;
+    }
     .hero-photo { overflow: hidden; background: var(--moss-deep); }
     .hero-photo img {
       width: 100%;

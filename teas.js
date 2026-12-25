@@ -171,6 +171,8 @@ function paintHeaderMap() {
   const copy = src.cloneNode(true);
   copy.removeAttribute("hidden");
   copy.setAttribute("aria-hidden", "true");
+  copy.setAttribute("width", "198");
+  copy.setAttribute("height", "168");
   const on = shelfPrefs();
   copy.querySelectorAll("[data-pref]").forEach((el) => {
     el.classList.toggle("on", on.has(el.dataset.pref));

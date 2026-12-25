@@ -48,32 +48,6 @@
     }
     .mark { font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.08em; }
     .mark span { display: block; font-family: Outfit, sans-serif; font-weight: 400; font-size: 0.68rem; letter-spacing: 0.22em; color: var(--muted); text-transform: uppercase; }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.7rem;
-      min-width: 0;
-    }
-    .origins {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      flex-shrink: 0;
-    }
-    .jp-flag {
-      width: 22px;
-      height: 14.7px;
-      border: 1px solid var(--line);
-      display: block;
-      flex-shrink: 0;
-    }
-    .origins svg[data-map="japan"] {
-      height: 44px;
-      width: auto;
-      max-width: 58px;
-      display: block;
-    }
-    .origins .island { stroke-width: 1.1; }
     nav { display: flex; gap: 1.4rem; font-size: 0.82rem; letter-spacing: 0.12em; text-transform: uppercase; }
     nav a { color: var(--ink); }
 
@@ -86,7 +60,7 @@
       padding: 4.5rem 2.2rem 3rem;
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      justify-content: center;
       gap: 1.4rem;
       border-right: 1px solid var(--line);
     }
@@ -105,6 +79,25 @@
       text-wrap: pretty;
     }
     .lede { max-width: 34ch; color: var(--muted); margin: 0; font-size: 1.05rem; }
+    .origins {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .jp-flag {
+      width: 32px;
+      height: 21px;
+      border: 1px solid var(--line);
+      display: block;
+      flex-shrink: 0;
+    }
+    .origins svg[data-map="japan"] {
+      height: 120px;
+      width: auto;
+      max-width: 160px;
+      display: block;
+    }
+    .origins .island { stroke-width: 1; }
     .hero-photo { overflow: hidden; background: var(--moss-deep); }
     .hero-photo img { width: 100%; height: 100%; object-fit: cover; min-height: 420px; }
 
@@ -305,7 +298,6 @@
     @media (max-width: 860px) {
       .split, .essay, .list, .visit, .shots { grid-template-columns: 1fr; }
       nav { display: none; }
-      .origins svg[data-map="japan"] { height: 36px; max-width: 48px; }
       .bag { display: flex !important; width: auto !important; height: auto !important; }
       .dock {
         display: flex;
@@ -337,16 +329,7 @@
 </head>
 <body>
   <header class="bar">
-    <div class="brand">
-      <div class="mark">三香園<span>Sankouen · Ueno</span></div>
-      <div class="origins" title="Prefectures on the shelf" aria-label="Japan flag and prefectures on the shelf">
-        <svg class="jp-flag" viewBox="0 0 3 2" aria-hidden="true">
-          <rect width="3" height="2" fill="#fff" />
-          <circle cx="1.5" cy="1" r="0.6" fill="#bc002d" />
-        </svg>
-        <span data-header-map></span>
-      </div>
-    </div>
+    <div class="mark">三香園<span>Sankouen · Ueno</span></div>
     <nav>
       <a href="#teas">Teas</a>
       <a href="#counter">The counter</a>
@@ -360,6 +343,13 @@
     <div class="intro">
       <p class="kicker">Shitaya · Ueno Station</p>
       <h1>Downtown tea,<br />from Edo on.</h1>
+      <div class="origins" title="Prefectures on the shelf" aria-label="Japan flag and prefectures on the shelf">
+        <svg class="jp-flag" viewBox="0 0 3 2" aria-hidden="true">
+          <rect width="3" height="2" fill="#fff" />
+          <circle cx="1.5" cy="1" r="0.6" fill="#bc002d" />
+        </svg>
+        <span data-header-map></span>
+      </div>
       <p class="lede">A station-side counter for Shizuoka, Yame, Chiran, and Ureshino — always first harvest. Leaf, bags, and tins you can carry onto the train.</p>
     </div>
     <figure class="hero-photo">

@@ -109,12 +109,13 @@
       stroke: #1b1713;
     }
     .hero-photo {
-      margin: 2rem 1.5rem 2rem auto;
+      margin: 2rem 1.5rem;
       display: flex;
       flex-direction: column;
       background: var(--paper);
-      width: 100%;
+      width: min(320px, 100%);
       max-width: 320px;
+      justify-self: center;
     }
     .hero-crop {
       overflow: hidden;
@@ -366,6 +367,8 @@
       .hero-photo {
         margin-left: auto;
         margin-right: auto;
+        justify-self: center;
+        width: min(320px, calc(100% - 2rem));
       }
     }
     @media (prefers-reduced-motion: reduce) {

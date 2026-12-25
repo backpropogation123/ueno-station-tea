@@ -155,3 +155,27 @@ document.addEventListener("keydown", (e) => {
   e.preventDefault();
   openTea(hit.dataset.tea);
 });
+
+function shelfPrefs() {
+  const set = new Set();
+  Object.values(TEAS).forEach((tea) => {
+    (tea.map.prefs || []).forEach((p) => set.add(p));
+  });
+  return set;
+}
+
+function paintHeaderMap() {
+  const src = document.querySelector('#tea-card [data-map="japan"]');
+  const slot = document.querySelector("[data-header-map]");
+  if (!src || !slot) return;
+  const copy = src.cloneNode(true);
+  copy.removeAttribute("hidden");
+  copy.setAttribute("aria-hidden", "true");
+  const on = shelfPrefs();
+  copy.querySelectorAll("[data-pref]").forEach((el) => {
+    el.classList.toggle("on", on.has(el.dataset.pref));
+  });
+  slot.replaceWith(copy);
+}
+
+paintHeaderMap();
